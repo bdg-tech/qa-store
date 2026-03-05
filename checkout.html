@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Store — Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page-body">
+    <div class="checkout-layout" data-test="checkout-page">
+
+      <!-- Step indicator -->
+      <div class="checkout-steps" data-test="checkout-steps">
+        <div class="step-item active" id="stepIndicator1" data-test="step-1-indicator">
+          <span class="step-number">1</span>
+          <span class="step-label">Datos Personales</span>
+        </div>
+        <div class="step-connector" id="connector1"></div>
+        <div class="step-item" id="stepIndicator2" data-test="step-2-indicator">
+          <span class="step-number">2</span>
+          <span class="step-label">Método de Envío</span>
+        </div>
+        <div class="step-connector" id="connector2"></div>
+        <div class="step-item" id="stepIndicator3" data-test="step-3-indicator">
+          <span class="step-number">3</span>
+          <span class="step-label">Revisar y Confirmar</span>
+        </div>
+      </div>
+
+      <!-- Step panels -->
+      <div class="checkout-card">
+
+        <!-- STEP 1: Personal Data -->
+        <div class="step-panel active" id="step1" data-test="step-1-panel">
+          <h2 style="margin-bottom:1.25rem">Datos Personales</h2>
+          <div class="form-grid">
+            <div class="form-group" data-test="field-firstname">
+              <label for="firstName">Nombre *</label>
+              <input type="text" id="firstName" placeholder="Tu nombre" data-test="input-firstname" />
+              <div class="form-error" data-test="error-firstname">Este campo es obligatorio</div>
+            </div>
+            <div class="form-group" data-test="field-lastname">
+              <label for="lastName">Apellidos *</label>
+              <input type="text" id="lastName" placeholder="Tus apellidos" data-test="input-lastname" />
+              <div class="form-error" data-test="error-lastname">Este campo es obligatorio</div>
+            </div>
+            <div class="form-group" data-test="field-email">
+              <label for="email">Correo Electrónico *</label>
+              <input type="email" id="email" placeholder="correo@ejemplo.com" data-test="input-email" />
+              <div class="form-error" data-test="error-email">Ingresa un correo válido</div>
+            </div>
+            <div class="form-group" data-test="field-phone">
+              <label for="phone">Teléfono *</label>
+              <input type="tel" id="phone" placeholder="55 1234 5678" data-test="input-phone" />
+              <div class="form-error" data-test="error-phone">Este campo es obligatorio</div>
+            </div>
+            <div class="form-group full" data-test="field-address">
+              <label for="address">Dirección *</label>
+              <input type="text" id="address" placeholder="Calle, número, colonia" data-test="input-address" />
+              <div class="form-error" data-test="error-address">Este campo es obligatorio</div>
+            </div>
+            <div class="form-group" data-test="field-city">
+              <label for="city">Ciudad *</label>
+              <input type="text" id="city" placeholder="Ciudad" data-test="input-city" />
+              <div class="form-error" data-test="error-city">Este campo es obligatorio</div>
+            </div>
+            <div class="form-group" data-test="field-zip">
+              <label for="zip">Código Postal *</label>
+              <input type="text" id="zip" placeholder="12345" data-test="input-zip" />
+              <div class="form-error" data-test="error-zip">Este campo es obligatorio</div>
+            </div>
+          </div>
+          <div class="checkout-nav">
+            <a href="cart.html" class="btn btn-outline" data-test="btn-back-to-cart">← Volver al carrito</a>
+            <button class="btn btn-primary" data-test="btn-next-step2" onclick="goToStep(2)">Continuar →</button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Shipping Method -->
+        <div class="step-panel" id="step2" data-test="step-2-panel">
+          <h2 style="margin-bottom:1.25rem">Método de Envío</h2>
+          <div class="shipping-options" data-test="shipping-options">
+            <label class="shipping-option selected" data-test="shipping-standard" onclick="selectShipping(this, 'standard')">
+              <input type="radio" name="shipping" value="standard" checked data-test="radio-standard" />
+              <div class="shipping-option-info">
+                <div class="shipping-option-name">📦 Envío Estándar</div>
+                <div class="shipping-option-desc">Entrega en 5-7 días hábiles</div>
+              </div>
+              <div class="shipping-option-price" data-test="price-standard">$99.99</div>
+            </label>
+            <label class="shipping-option" data-test="shipping-express" onclick="selectShipping(this, 'express')">
+              <input type="radio" name="shipping" value="express" data-test="radio-express" />
+              <div class="shipping-option-info">
+                <div class="shipping-option-name">🚀 Envío Express</div>
+                <div class="shipping-option-desc">Entrega en 1-2 días hábiles</div>
+              </div>
+              <div class="shipping-option-price" data-test="price-express">$199.99</div>
+            </label>
+            <label class="shipping-option" data-test="shipping-pickup" onclick="selectShipping(this, 'pickup')">
+              <input type="radio" name="shipping" value="pickup" data-test="radio-pickup" />
+              <div class="shipping-option-info">
+                <div class="shipping-option-name">🏬 Recoger en Tienda</div>
+                <div class="shipping-option-desc">Disponible en 24 horas</div>
+              </div>
+              <div class="shipping-option-price" data-test="price-pickup">Gratis</div>
+            </label>
+          </div>
+          <div class="checkout-nav">
+            <button class="btn btn-outline" data-test="btn-back-step1" onclick="goToStep(1)">← Datos Personales</button>
+            <button class="btn btn-primary" data-test="btn-next-step3" onclick="goToStep(3)">Continuar →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Review & Confirm -->
+        <div class="step-panel" id="step3" data-test="step-3-panel">
+          <h2 style="margin-bottom:1.25rem">Revisar y Confirmar</h2>
+
+          <div class="review-section" data-test="review-personal">
+            <h3>📋 Datos Personales</h3>
+            <div id="reviewPersonal"></div>
+          </div>
+
+          <div class="review-section" data-test="review-shipping">
+            <h3>🚚 Método de Envío</h3>
+            <div id="reviewShipping"></div>
+          </div>
+
+          <div class="review-section" data-test="review-items">
+            <h3>🛒 Productos</h3>
+            <div id="reviewItems"></div>
+          </div>
+
+          <div class="review-section" data-test="review-totals" style="border-top:2px solid var(--border);padding-top:1rem">
+            <div id="reviewTotals"></div>
+          </div>
+
+          <div class="checkout-nav">
+            <button class="btn btn-outline" data-test="btn-back-step2" onclick="goToStep(2)">← Método de Envío</button>
+            <button class="btn btn-primary btn-lg" data-test="btn-confirm-order" onclick="confirmOrder()">
+              ✓ Confirmar Pedido
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>
+    UI.renderHeader('cart');
+
+    /* Redirect if cart empty */
+    if (!Storage.getCart().length) {
+      window.location.href = 'cart.html';
+    }
+
+    let currentStep = 1;
+    const shippingPrices = { standard: 99.99, express: 199.99, pickup: 0 };
+    let selectedShipping = 'standard';
+
+    /* ── Step navigation ───────────────────────────────── */
+    function goToStep(step) {
+      /* Validate before advancing */
+      if (step > currentStep) {
+        if (currentStep === 1 && !validateStep1()) return;
+      }
+
+      /* Build review if going to step 3 */
+      if (step === 3) buildReview();
+
+      /* Hide all panels, show target */
+      document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('step' + step).classList.add('active');
+
+      /* Update indicators */
+      for (let i = 1; i <= 3; i++) {
+        const ind = document.getElementById('stepIndicator' + i);
+        ind.classList.remove('active', 'completed');
+        if (i < step) ind.classList.add('completed');
+        else if (i === step) ind.classList.add('active');
+      }
+      for (let i = 1; i <= 2; i++) {
+        const conn = document.getElementById('connector' + i);
+        conn.classList.toggle('active', i < step);
+      }
+
+      currentStep = step;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ── Validate step 1 ──────────────────────────────── */
+    function validateStep1() {
+      const fields = [
+        { id: 'firstName', group: 'field-firstname' },
+        { id: 'lastName',  group: 'field-lastname'  },
+        { id: 'email',     group: 'field-email',  validate: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+        { id: 'phone',     group: 'field-phone'     },
+        { id: 'address',   group: 'field-address'   },
+        { id: 'city',      group: 'field-city'      },
+        { id: 'zip',       group: 'field-zip'       },
+      ];
+
+      let valid = true;
+      fields.forEach(f => {
+        const input = document.getElementById(f.id);
+        const group = input.closest('.form-group');
+        const val = input.value.trim();
+        const isOk = f.validate ? f.validate(val) : val.length > 0;
+        group.classList.toggle('invalid', !isOk);
+        if (!isOk) valid = false;
+      });
+      return valid;
+    }
+
+    /* ── Shipping selection ───────────────────────────── */
+    function selectShipping(el, method) {
+      document.querySelectorAll('.shipping-option').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedShipping = method;
+    }
+
+    /* ── Build review ─────────────────────────────────── */
+    function buildReview() {
+      /* Personal data */
+      const personal = [
+        ['Nombre', document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value],
+        ['Correo', document.getElementById('email').value],
+        ['Teléfono', document.getElementById('phone').value],
+        ['Dirección', document.getElementById('address').value + ', ' + document.getElementById('city').value + ' CP ' + document.getElementById('zip').value],
+      ];
+      document.getElementById('reviewPersonal').innerHTML = personal.map(([k, v]) =>
+        `<div class="review-row"><span>${k}</span><span data-test="review-${k.toLowerCase()}">${v}</span></div>`
+      ).join('');
+
+      /* Shipping */
+      const shipLabels = { standard: '📦 Envío Estándar (5-7 días)', express: '🚀 Envío Express (1-2 días)', pickup: '🏬 Recoger en Tienda' };
+      const shipPrice = shippingPrices[selectedShipping];
+      document.getElementById('reviewShipping').innerHTML = `
+        <div class="review-row">
+          <span data-test="review-shipping-method">${shipLabels[selectedShipping]}</span>
+          <span data-test="review-shipping-price">${shipPrice === 0 ? 'Gratis' : formatPrice(shipPrice)}</span>
+        </div>`;
+
+      /* Items */
+      const cart = Storage.getCart();
+      let subtotal = 0;
+      let itemsHTML = '';
+      cart.forEach(item => {
+        const p = Storage.getProduct(item.productId);
+        if (!p) return;
+        const line = p.price * item.qty;
+        subtotal += line;
+        itemsHTML += `
+          <div class="review-item" data-test="review-item">
+            <div class="review-item-img" style="background:${p.gradient}"><span class="product-emoji">${p.emoji}</span></div>
+            <span class="review-item-name" data-test="review-item-name">${p.name}</span>
+            <span class="review-item-qty" data-test="review-item-qty">×${item.qty}</span>
+            <span class="review-item-price" data-test="review-item-price">${formatPrice(line)}</span>
+          </div>`;
+      });
+      document.getElementById('reviewItems').innerHTML = itemsHTML;
+
+      /* Free shipping override for subtotal >= 500 and standard */
+      let finalShipping = shipPrice;
+      if (subtotal >= 500 && selectedShipping === 'standard') finalShipping = 0;
+
+      const total = subtotal + finalShipping;
+      document.getElementById('reviewTotals').innerHTML = `
+        <div class="review-row"><span>Subtotal</span><span data-test="review-subtotal">${formatPrice(subtotal)}</span></div>
+        <div class="review-row"><span>Envío</span><span data-test="review-total-shipping">${finalShipping === 0 ? '<span style="color:var(--success);font-weight:600">Gratis</span>' : formatPrice(finalShipping)}</span></div>
+        <div class="review-row" style="font-size:1.15rem;font-weight:700;border-top:2px solid var(--border);padding-top:.6rem;margin-top:.4rem">
+          <span>Total a Pagar</span>
+          <span data-test="review-total">${formatPrice(total)}</span>
+        </div>`;
+    }
+
+    /* ── Confirm order ────────────────────────────────── */
+    function confirmOrder() {
+      const cart = Storage.getCart();
+      const shipPrice = shippingPrices[selectedShipping];
+      let subtotal = 0;
+      const items = cart.map(item => {
+        const p = Storage.getProduct(item.productId);
+        if (!p) return null;
+        const line = p.price * item.qty;
+        subtotal += line;
+        return { productId: p.id, name: p.name, price: p.price, qty: item.qty, subtotal: line };
+      }).filter(Boolean);
+
+      let finalShipping = shipPrice;
+      if (subtotal >= 500 && selectedShipping === 'standard') finalShipping = 0;
+      const total = subtotal + finalShipping;
+
+      const order = {
+        id: Storage.getNextOrderId(),
+        date: new Date().toISOString(),
+        customer: {
+          firstName: document.getElementById('firstName').value.trim(),
+          lastName: document.getElementById('lastName').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          address: document.getElementById('address').value.trim(),
+          city: document.getElementById('city').value.trim(),
+          zip: document.getElementById('zip').value.trim()
+        },
+        shipping: { method: selectedShipping, cost: finalShipping },
+        items,
+        subtotal,
+        total
+      };
+
+      Storage.saveOrder(order);
+      Storage.clearCart();
+
+      /* Redirect to confirmation with order id */
+      window.location.href = `confirmation.html?order=${order.id}`;
+    }
+  </script>
+</body>
+</html>

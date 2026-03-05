@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Store — Catálogo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page-body">
+    <div class="catalog-layout">
+      <!-- Filter sidebar -->
+      <aside class="filter-sidebar" data-test="filter-sidebar">
+        <div class="filter-section" data-test="filter-search">
+          <div class="filter-title">Buscar</div>
+          <input type="text" id="searchFilter" placeholder="Nombre del producto..." data-test="input-search" style="width:100%;padding:.5rem .7rem;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:.88rem;background:var(--bg-main)" />
+        </div>
+
+        <div class="filter-section" data-test="filter-categories">
+          <div class="filter-title">Categorías</div>
+          <div id="categoryFilters"></div>
+        </div>
+
+        <div class="filter-section" data-test="filter-price">
+          <div class="filter-title">Rango de Precio</div>
+          <div class="price-range-inputs">
+            <input type="number" id="priceMin" placeholder="Mín" min="0" data-test="input-price-min" />
+            <span>—</span>
+            <input type="number" id="priceMax" placeholder="Máx" min="0" data-test="input-price-max" />
+          </div>
+        </div>
+
+        <div class="filter-btn-group">
+          <button class="btn btn-primary btn-sm" data-test="btn-apply-filters" onclick="applyFilters()">Aplicar</button>
+          <button class="btn btn-outline btn-sm" data-test="btn-clear-filters" onclick="clearFilters()">Limpiar</button>
+        </div>
+      </aside>
+
+      <!-- Product area -->
+      <section>
+        <div class="catalog-toolbar" data-test="catalog-toolbar">
+          <div class="results-count" data-test="results-count" id="resultsCount"></div>
+          <select id="sortSelect" class="sort-select" data-test="select-sort" onchange="applyFilters()">
+            <option value="default">Ordenar por: Relevancia</option>
+            <option value="price-asc">Precio: Menor a Mayor</option>
+            <option value="price-desc">Precio: Mayor a Menor</option>
+            <option value="name-asc">Nombre: A - Z</option>
+            <option value="name-desc">Nombre: Z - A</option>
+            <option value="rating-desc">Mejor Valorados</option>
+          </select>
+        </div>
+
+        <div class="product-grid" id="productGrid" data-test="product-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>
+    /* ── Init ──────────────────────────────────────────── */
+    UI.renderHeader('catalog');
+    buildCategoryFilters();
+    applyURLParams();
+    applyFilters();
+
+    /* ── Build category checkboxes ─────────────────────── */
+    function buildCategoryFilters() {
+      const container = document.getElementById('categoryFilters');
+      container.innerHTML = APP_DATA.categories.map(cat => {
+        const count = APP_DATA.products.filter(p => p.category === cat.id).length;
+        return `
+          <label class="filter-category" data-test="filter-cat-${cat.id}">
+            <input type="checkbox" value="${cat.id}" data-test="checkbox-cat-${cat.id}" />
+            <span>${cat.icon} ${cat.name}</span>
+            <span class="cat-count">${count}</span>
+          </label>`;
+      }).join('');
+    }
+
+    /* ── Read URL params (from global search or external link) ── */
+    function applyURLParams() {
+      const params = new URLSearchParams(window.location.search);
+      const search = params.get('search');
+      const category = params.get('category');
+
+      if (search) {
+        document.getElementById('searchFilter').value = search;
+        const globalSearch = document.getElementById('globalSearch');
+        if (globalSearch) globalSearch.value = search;
+      }
+      if (category) {
+        const cb = document.querySelector(`input[value="${category}"]`);
+        if (cb) cb.checked = true;
+      }
+    }
+
+    /* ── Apply all filters + sort ──────────────────────── */
+    function applyFilters() {
+      const search = document.getElementById('searchFilter').value.trim().toLowerCase();
+      const checkedCats = [...document.querySelectorAll('#categoryFilters input:checked')].map(c => c.value);
+      const minPrice = parseFloat(document.getElementById('priceMin').value) || 0;
+      const maxPrice = parseFloat(document.getElementById('priceMax').value) || Infinity;
+      const sort = document.getElementById('sortSelect').value;
+
+      let products = APP_DATA.products.filter(p => {
+        if (search && !p.name.toLowerCase().includes(search) && !p.description.toLowerCase().includes(search)) return false;
+        if (checkedCats.length && !checkedCats.includes(p.category)) return false;
+        if (p.price < minPrice || p.price > maxPrice) return false;
+        return true;
+      });
+
+      /* Sort */
+      switch (sort) {
+        case 'price-asc':   products.sort((a, b) => a.price - b.price); break;
+        case 'price-desc':  products.sort((a, b) => b.price - a.price); break;
+        case 'name-asc':    products.sort((a, b) => a.name.localeCompare(b.name)); break;
+        case 'name-desc':   products.sort((a, b) => b.name.localeCompare(a.name)); break;
+        case 'rating-desc': products.sort((a, b) => b.rating - a.rating); break;
+      }
+
+      renderProducts(products);
+    }
+
+    /* ── Render grid ───────────────────────────────────── */
+    function renderProducts(products) {
+      const grid = document.getElementById('productGrid');
+      const count = document.getElementById('resultsCount');
+
+      count.innerHTML = `Mostrando <strong>${products.length}</strong> de <strong>${APP_DATA.products.length}</strong> productos`;
+
+      if (!products.length) {
+        grid.innerHTML = UI.emptyState('🔍', 'Sin resultados', 'No se encontraron productos con los filtros seleccionados.',
+          '<button class="btn btn-secondary" onclick="clearFilters()">Limpiar filtros</button>');
+        return;
+      }
+      grid.innerHTML = products.map(p => UI.productCard(p)).join('');
+    }
+
+    /* ── Clear filters ─────────────────────────────────── */
+    function clearFilters() {
+      document.getElementById('searchFilter').value = '';
+      document.getElementById('priceMin').value = '';
+      document.getElementById('priceMax').value = '';
+      document.querySelectorAll('#categoryFilters input').forEach(c => c.checked = false);
+      document.getElementById('sortSelect').value = 'default';
+      // Clear URL params
+      history.replaceState(null, '', 'catalog.html');
+      applyFilters();
+    }
+
+    /* ── Also filter on Enter in search ────────────────── */
+    document.getElementById('searchFilter').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') applyFilters();
+    });
+  </script>
+</body>
+</html>

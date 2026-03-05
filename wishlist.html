@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Store — Favoritos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page-body">
+    <h1 class="page-title" data-test="wishlist-title">Mis Favoritos</h1>
+    <div id="wishlistContent" data-test="wishlist-content"></div>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>
+    UI.renderHeader('wishlist');
+    renderWishlist();
+
+    function renderWishlist() {
+      const container = document.getElementById('wishlistContent');
+      const wishlist = Storage.getWishlist();
+
+      if (!wishlist.length) {
+        container.innerHTML = UI.emptyState('♡', 'Tu lista de favoritos está vacía', 'Explora el catálogo y marca los productos que más te gusten.',
+          '<a href="catalog.html" class="btn btn-primary">Explorar catálogo</a>');
+        return;
+      }
+
+      const products = wishlist
+        .map(id => Storage.getProduct(id))
+        .filter(Boolean);
+
+      container.innerHTML = `
+        <p style="color:var(--text-sec);margin-bottom:1.25rem" data-test="wishlist-count-text">
+          ${products.length} producto${products.length !== 1 ? 's' : ''} en tu lista
+        </p>
+        <div class="product-grid" data-test="wishlist-grid">
+          ${products.map(p => UI.productCard(p)).join('')}
+        </div>
+      `;
+    }
+
+    /* Override toggle to also re-render when removing from wishlist page */
+    const originalToggle = UI.toggleWishlist.bind(UI);
+    UI.toggleWishlist = function(productId, btn) {
+      originalToggle(productId, btn);
+      /* Small delay so toast appears before re-render */
+      setTimeout(renderWishlist, 100);
+    };
+  </script>
+</body>
+</html>

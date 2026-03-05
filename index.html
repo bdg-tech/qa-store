@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Store — Iniciar Sesión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="login-page" data-test="login-page">
+    <div class="login-bg"></div>
+
+    <div class="login-card" data-test="login-card">
+      <div class="login-logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">QA Store</span>
+      </div>
+
+      <form id="loginForm" data-test="login-form" autocomplete="off">
+        <div id="loginError" class="login-error" data-test="login-error"></div>
+
+        <div class="form-group">
+          <label for="username">Usuario</label>
+          <input type="text" id="username" name="username" placeholder="Ingresa tu usuario" data-test="input-username" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" name="password" placeholder="Ingresa tu contraseña" data-test="input-password" required />
+        </div>
+
+        <button type="submit" class="btn-login" data-test="btn-login">Iniciar Sesión</button>
+      </form>
+
+      <div class="login-hint" data-test="login-hint">
+        <strong>Usuarios de prueba:</strong><br />
+        comprador / compra123 — Usuario estándar<br />
+        invitado / invitado123 — Usuario invitado<br />
+        bloqueado / bloqueado123 — Usuario bloqueado
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script>
+    /* Redirect if already logged in */
+    if (Auth.isAuthenticated()) {
+      window.location.href = 'catalog.html';
+    }
+
+    const form = document.getElementById('loginForm');
+    const errorBox = document.getElementById('loginError');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      errorBox.classList.remove('visible');
+      errorBox.textContent = '';
+
+      const result = Auth.login(username, password);
+      if (result.success) {
+        window.location.href = 'catalog.html';
+      } else {
+        errorBox.textContent = result.message;
+        errorBox.classList.add('visible');
+      }
+    });
+  </script>
+</body>
+</html>
