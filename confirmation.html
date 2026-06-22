@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QA Store — Pedido Confirmado</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20260605g" />
 </head>
 <body>
   <header id="app-header"></header>
@@ -15,9 +15,10 @@
     <div id="confirmationContent" data-test="confirmation-page"></div>
   </main>
 
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/auth.js"></script>
-  <script src="assets/js/common.js"></script>
+  <script src="assets/js/data.js?v=20260605g"></script>
+  <script src="assets/js/visuals.js?v=20260605g"></script>
+  <script src="assets/js/auth.js?v=20260605g"></script>
+  <script src="assets/js/common.js?v=20260605g"></script>
   <script>
     UI.renderHeader('catalog');
 
@@ -27,7 +28,7 @@
     const container = document.getElementById('confirmationContent');
 
     if (!order) {
-      container.innerHTML = UI.emptyState('📋', 'Pedido no encontrado', 'No se encontró información de este pedido.',
+      container.innerHTML = UI.emptyState(Visuals.emptyIcon('note'), 'Pedido no encontrado', 'No se encontró información de este pedido.',
         '<a href="catalog.html" class="btn btn-primary">Ir al catálogo</a>');
     } else {
       const shipLabels = { standard: 'Envío Estándar (5-7 días)', express: 'Envío Express (1-2 días)', pickup: 'Recoger en Tienda' };
@@ -36,7 +37,7 @@
 
       container.innerHTML = `
         <div class="confirmation-card" data-test="confirmation-card">
-          <div class="confirmation-icon" data-test="confirmation-icon">✓</div>
+          <div class="confirmation-icon" data-test="confirmation-icon">${Visuals.icon('success')}</div>
           <h1 data-test="confirmation-title">¡Pedido Confirmado!</h1>
           <p style="color:var(--text-sec);margin-bottom:.5rem">Gracias por tu compra, ${order.customer.firstName}. Recibirás un correo de confirmación.</p>
           <div class="order-number" data-test="order-number">${order.id}</div>
@@ -44,7 +45,7 @@
 
           <div class="confirmation-details" data-test="confirmation-details">
             <div class="review-section">
-              <h3 style="margin-bottom:.5rem">Productos</h3>
+              <h3 style="margin-bottom:.5rem">${Visuals.sectionTitle('products', 'Productos')}</h3>
               ${order.items.map(item => `
                 <div class="review-item" data-test="confirmation-item">
                   <span class="review-item-name" data-test="confirmation-item-name">${item.name}</span>
@@ -67,8 +68,8 @@
             </div>
 
             <div style="margin-top:1.25rem">
-              <div class="review-row"><span>📧 Correo</span><span data-test="confirmation-email">${order.customer.email}</span></div>
-              <div class="review-row"><span>📍 Dirección</span><span data-test="confirmation-address">${order.customer.address}, ${order.customer.city} CP ${order.customer.zip}</span></div>
+              <div class="review-row"><span>${Visuals.infoLabel('email', 'Correo')}</span><span data-test="confirmation-email">${order.customer.email}</span></div>
+              <div class="review-row"><span>${Visuals.infoLabel('address', 'Dirección')}</span><span data-test="confirmation-address">${order.customer.address}, ${order.customer.city} CP ${order.customer.zip}</span></div>
             </div>
           </div>
 

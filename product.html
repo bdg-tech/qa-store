@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QA Store — Detalle de Producto</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20260605g" />
 </head>
 <body>
   <header id="app-header"></header>
@@ -15,9 +15,10 @@
     <!-- filled by JS -->
   </main>
 
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/auth.js"></script>
-  <script src="assets/js/common.js"></script>
+  <script src="assets/js/data.js?v=20260605g"></script>
+  <script src="assets/js/visuals.js?v=20260605g"></script>
+  <script src="assets/js/auth.js?v=20260605g"></script>
+  <script src="assets/js/common.js?v=20260605g"></script>
   <script>
     UI.renderHeader('catalog');
 
@@ -26,7 +27,7 @@
     const container = document.getElementById('productDetail');
 
     if (!product) {
-      container.innerHTML = UI.emptyState('📦', 'Producto no encontrado', 'El producto que buscas no existe o fue eliminado.',
+      container.innerHTML = UI.emptyState(Visuals.emptyIcon('package'), 'Producto no encontrado', 'El producto que buscas no existe o fue eliminado.',
         '<a href="catalog.html" class="btn btn-primary">Volver al catálogo</a>');
     } else {
       document.title = `QA Store — ${product.name}`;
@@ -42,15 +43,12 @@
       container.innerHTML = `
         <div class="product-detail" data-test="product-detail" data-product-id="${product.id}">
           <!-- Image -->
-          <div class="detail-image" style="background:${product.gradient}" data-test="detail-image">
-            <span class="product-emoji">${product.emoji}</span>
-            ${product.badge ? `<span class="product-badge badge-${product.badge.toLowerCase()}" data-test="detail-badge">${product.badge}</span>` : ''}
-          </div>
+          ${Visuals.renderProductMedia(product, 'detail')}
 
           <!-- Info -->
           <div class="detail-info">
             <div class="detail-meta">
-              <span class="detail-category" data-test="detail-category">${cat ? cat.icon + ' ' + cat.name : product.category}</span>
+              <span class="detail-category" data-test="detail-category">${cat ? Visuals.categoryTag(cat) : product.category}</span>
               <span class="detail-stock ${stockClass}" data-test="detail-stock">${stockText}</span>
             </div>
 
@@ -85,11 +83,11 @@
 
             <div class="detail-actions">
               <button class="btn btn-primary btn-lg" data-test="btn-add-to-cart" onclick="addToCartDetail()" ${product.stock <= 0 ? 'disabled' : ''}>
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                ${Visuals.icon('cart')}
                 Agregar al carrito
               </button>
               <button class="btn btn-secondary btn-lg ${inWishlist ? 'active' : ''}" data-test="btn-wishlist" onclick="UI.toggleWishlist('${product.id}', this)" data-product-id="${product.id}">
-                ${inWishlist ? '♥ En favoritos' : '♡ Agregar a favoritos'}
+                ${inWishlist ? `${Visuals.icon('heartFilled')} En favoritos` : `${Visuals.icon('heart')} Agregar a favoritos`}
               </button>
             </div>
           </div>

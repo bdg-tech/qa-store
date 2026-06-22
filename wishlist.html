@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QA Store — Favoritos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20260605g" />
 </head>
 <body>
   <header id="app-header"></header>
@@ -16,9 +16,10 @@
     <div id="wishlistContent" data-test="wishlist-content"></div>
   </main>
 
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/auth.js"></script>
-  <script src="assets/js/common.js"></script>
+  <script src="assets/js/data.js?v=20260605g"></script>
+  <script src="assets/js/visuals.js?v=20260605g"></script>
+  <script src="assets/js/auth.js?v=20260605g"></script>
+  <script src="assets/js/common.js?v=20260605g"></script>
   <script>
     UI.renderHeader('wishlist');
     renderWishlist();
@@ -28,7 +29,7 @@
       const wishlist = Storage.getWishlist();
 
       if (!wishlist.length) {
-        container.innerHTML = UI.emptyState('♡', 'Tu lista de favoritos está vacía', 'Explora el catálogo y marca los productos que más te gusten.',
+        container.innerHTML = UI.emptyState(Visuals.emptyIcon('wishlist'), 'Tu lista de favoritos está vacía', 'Explora el catálogo y marca los productos que más te gusten.',
           '<a href="catalog.html" class="btn btn-primary">Explorar catálogo</a>');
         return;
       }

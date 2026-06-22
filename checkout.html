@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QA Store — Checkout</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20260605g" />
 </head>
 <body>
   <header id="app-header"></header>
@@ -88,7 +88,14 @@
             <label class="shipping-option selected" data-test="shipping-standard" onclick="selectShipping(this, 'standard')">
               <input type="radio" name="shipping" value="standard" checked data-test="radio-standard" />
               <div class="shipping-option-info">
-                <div class="shipping-option-name">📦 Envío Estándar</div>
+                <div class="shipping-option-name">
+                  <span class="inline-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 7h11v8H3z"></path><path d="M14 10h4l3 3v2h-7z"></path><circle cx="7.5" cy="18" r="1.5"></circle><circle cx="18" cy="18" r="1.5"></circle>
+                    </svg>
+                  </span>
+                  <span>Envío Estándar</span>
+                </div>
                 <div class="shipping-option-desc">Entrega en 5-7 días hábiles</div>
               </div>
               <div class="shipping-option-price" data-test="price-standard">$99.99</div>
@@ -96,7 +103,14 @@
             <label class="shipping-option" data-test="shipping-express" onclick="selectShipping(this, 'express')">
               <input type="radio" name="shipping" value="express" data-test="radio-express" />
               <div class="shipping-option-info">
-                <div class="shipping-option-name">🚀 Envío Express</div>
+                <div class="shipping-option-name">
+                  <span class="inline-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M13 4c3 0 5 2.2 5 5.3 0 3.8-2.7 7.3-6 8.7-1.3-.6-2.6-1.8-3.4-3.2C10 8.7 11.4 4 13 4Z"></path><path d="M8.5 15.2 6 18l-1-4 3.5-2.3"></path><path d="M14.8 8.5h.01"></path>
+                    </svg>
+                  </span>
+                  <span>Envío Express</span>
+                </div>
                 <div class="shipping-option-desc">Entrega en 1-2 días hábiles</div>
               </div>
               <div class="shipping-option-price" data-test="price-express">$199.99</div>
@@ -104,7 +118,14 @@
             <label class="shipping-option" data-test="shipping-pickup" onclick="selectShipping(this, 'pickup')">
               <input type="radio" name="shipping" value="pickup" data-test="radio-pickup" />
               <div class="shipping-option-info">
-                <div class="shipping-option-name">🏬 Recoger en Tienda</div>
+                <div class="shipping-option-name">
+                  <span class="inline-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 9.5 6 5h12l2 4.5"></path><path d="M5 9.5h14v9.5H5z"></path><path d="M9 14h6"></path>
+                    </svg>
+                  </span>
+                  <span>Recoger en Tienda</span>
+                </div>
                 <div class="shipping-option-desc">Disponible en 24 horas</div>
               </div>
               <div class="shipping-option-price" data-test="price-pickup">Gratis</div>
@@ -121,17 +142,17 @@
           <h2 style="margin-bottom:1.25rem">Revisar y Confirmar</h2>
 
           <div class="review-section" data-test="review-personal">
-            <h3>📋 Datos Personales</h3>
+            <h3><span class="section-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"></circle><path d="M5.5 19a6.5 6.5 0 0 1 13 0"></path></svg></span><span>Datos Personales</span></h3>
             <div id="reviewPersonal"></div>
           </div>
 
           <div class="review-section" data-test="review-shipping">
-            <h3>🚚 Método de Envío</h3>
+            <h3><span class="section-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3z"></path><path d="M14 10h4l3 3v2h-7z"></path><circle cx="7.5" cy="18" r="1.5"></circle><circle cx="18" cy="18" r="1.5"></circle></svg></span><span>Método de Envío</span></h3>
             <div id="reviewShipping"></div>
           </div>
 
           <div class="review-section" data-test="review-items">
-            <h3>🛒 Productos</h3>
+            <h3><span class="section-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.3"></circle><circle cx="18" cy="20" r="1.3"></circle><path d="M3 4h2.5l2.1 9.4a1.4 1.4 0 0 0 1.4 1.1h8.6a1.4 1.4 0 0 0 1.4-1.1L21 7H7.1"></path></svg></span><span>Productos</span></h3>
             <div id="reviewItems"></div>
           </div>
 
@@ -151,9 +172,10 @@
     </div>
   </main>
 
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/auth.js"></script>
-  <script src="assets/js/common.js"></script>
+  <script src="assets/js/data.js?v=20260605g"></script>
+  <script src="assets/js/visuals.js?v=20260605g"></script>
+  <script src="assets/js/auth.js?v=20260605g"></script>
+  <script src="assets/js/common.js?v=20260605g"></script>
   <script>
     UI.renderHeader('cart');
 
@@ -241,7 +263,11 @@
       ).join('');
 
       /* Shipping */
-      const shipLabels = { standard: '📦 Envío Estándar (5-7 días)', express: '🚀 Envío Express (1-2 días)', pickup: '🏬 Recoger en Tienda' };
+      const shipLabels = {
+        standard: Visuals.shippingLabel('standard', 'Envío Estándar (5-7 días)'),
+        express: Visuals.shippingLabel('express', 'Envío Express (1-2 días)'),
+        pickup: Visuals.shippingLabel('pickup', 'Recoger en Tienda')
+      };
       const shipPrice = shippingPrices[selectedShipping];
       document.getElementById('reviewShipping').innerHTML = `
         <div class="review-row">
@@ -260,7 +286,7 @@
         subtotal += line;
         itemsHTML += `
           <div class="review-item" data-test="review-item">
-            <div class="review-item-img" style="background:${p.gradient}"><span class="product-emoji">${p.emoji}</span></div>
+            <div class="review-item-img">${Visuals.renderProductMedia(p, 'card')}</div>
             <span class="review-item-name" data-test="review-item-name">${p.name}</span>
             <span class="review-item-qty" data-test="review-item-qty">×${item.qty}</span>
             <span class="review-item-price" data-test="review-item-price">${formatPrice(line)}</span>

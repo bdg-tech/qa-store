@@ -18,27 +18,27 @@ const UI = {
     header.innerHTML = `
       <div class="header-inner" data-test="header">
         <a href="catalog.html" class="header-logo" data-test="header-logo">
-          <span class="logo-icon">⚡</span>
+          ${Visuals.brandMark()}
           <span class="logo-text">QA Store</span>
         </a>
 
         <div class="header-search" data-test="header-search">
-          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="search-icon">${Visuals.icon('search')}</span>
           <input type="text" id="globalSearch" placeholder="Buscar productos..." data-test="search-global" autocomplete="off" />
         </div>
 
         <nav class="header-nav" data-test="header-nav">
           <a href="catalog.html" class="nav-link ${activePage === 'catalog' ? 'active' : ''}" data-test="nav-catalog">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            <span class="nav-icon">${Visuals.icon('catalog')}</span>
             <span>Catálogo</span>
           </a>
           <a href="wishlist.html" class="nav-link ${activePage === 'wishlist' ? 'active' : ''}" data-test="nav-wishlist">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span class="nav-icon">${Visuals.icon('heart')}</span>
             <span>Favoritos</span>
             ${wishCount > 0 ? `<span class="nav-badge" data-test="wishlist-count">${wishCount}</span>` : ''}
           </a>
           <a href="cart.html" class="nav-link ${activePage === 'cart' ? 'active' : ''}" data-test="nav-cart">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span class="nav-icon">${Visuals.icon('cart')}</span>
             <span>Carrito</span>
             ${cartCount > 0 ? `<span class="nav-badge" data-test="cart-count">${cartCount}</span>` : ''}
           </a>
@@ -48,7 +48,7 @@ const UI = {
           <div class="header-avatar" data-test="user-avatar">${user.avatar}</div>
           <span class="header-username" data-test="user-name">${user.name.split(' ')[0]}</span>
           <button class="btn-logout" data-test="btn-logout" onclick="Auth.logout()" title="Cerrar sesión">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            ${Visuals.icon('logout')}
           </button>
         </div>
       </div>
@@ -75,10 +75,10 @@ const UI = {
     }
 
     const icons = {
-      success: '✓',
-      error: '✕',
-      warning: '⚠',
-      info: 'ℹ'
+      success: Visuals.icon('success'),
+      error: Visuals.icon('note'),
+      warning: Visuals.icon('badge'),
+      info: Visuals.icon('package')
     };
 
     const toast = document.createElement('div');
@@ -108,16 +108,13 @@ const UI = {
     return `
       <div class="product-card" data-test="product-card" data-product-id="${product.id}">
         <a href="product.html?id=${product.id}" class="product-image-link">
-          <div class="product-image" style="background:${product.gradient}" data-test="product-image">
-            <span class="product-emoji">${product.emoji}</span>
-            ${product.badge ? `<span class="product-badge badge-${product.badge.toLowerCase()}" data-test="product-badge">${product.badge}</span>` : ''}
-          </div>
+          ${Visuals.renderProductMedia(product, 'card')}
         </a>
         <button class="wishlist-toggle ${inWishlist ? 'active' : ''}" data-test="btn-wishlist-toggle" data-product-id="${product.id}" onclick="UI.toggleWishlist('${product.id}', this)">
-          ${inWishlist ? '♥' : '♡'}
+          ${inWishlist ? Visuals.icon('heartFilled') : Visuals.icon('heart')}
         </button>
         <div class="product-info">
-          <span class="product-category-tag" data-test="product-category">${cat ? cat.icon + ' ' + cat.name : product.category}</span>
+          <span class="product-category-tag" data-test="product-category">${cat ? Visuals.categoryTag(cat) : product.category}</span>
           <a href="product.html?id=${product.id}" class="product-name" data-test="product-name">${product.name}</a>
           <div class="product-rating" data-test="product-rating">
             ${starsHTML(product.rating)}
@@ -129,7 +126,7 @@ const UI = {
             ${discount > 0 ? `<span class="price-discount" data-test="product-discount">-${discount}%</span>` : ''}
           </div>
           <button class="btn btn-primary btn-add-to-cart" data-test="btn-add-to-cart" data-product-id="${product.id}" onclick="UI.addToCart('${product.id}')">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            ${Visuals.icon('cart')}
             Agregar al carrito
           </button>
         </div>
@@ -155,13 +152,13 @@ const UI = {
 
     if (btn) {
       btn.classList.toggle('active', isNow);
-      btn.innerHTML = isNow ? '♥' : '♡';
+      btn.innerHTML = isNow ? Visuals.icon('heartFilled') : Visuals.icon('heart');
     }
 
     // Update all toggle buttons for this product on the page
     document.querySelectorAll(`[data-test="btn-wishlist-toggle"][data-product-id="${productId}"]`).forEach(b => {
       b.classList.toggle('active', isNow);
-      b.innerHTML = isNow ? '♥' : '♡';
+      b.innerHTML = isNow ? Visuals.icon('heartFilled') : Visuals.icon('heart');
     });
 
     UI.toast(
